@@ -65,6 +65,9 @@ h1{margin:6px 0 0;font-weight:600;font-size:clamp(1.6rem,7vw,2.1rem);letter-spac
 .amulet p{margin-top:8px;font-size:1.1rem;font-weight:600;letter-spacing:.08em;line-height:1.9}
 .bridge{margin-top:40px;text-align:center;line-height:2.2}
 .bridge strong{display:block;margin-top:14px;font-size:1.12rem;font-weight:600;letter-spacing:.1em}
+.key{margin-top:26px;padding:20px 16px;border:1px dashed var(--line);border-radius:8px;text-align:center}
+.key p{font-size:.92rem;color:var(--ink-soft);line-height:1.9}
+.kw{margin:10px 0 12px!important;font-size:1.6rem!important;font-weight:700;letter-spacing:.3em;color:var(--gold)!important}
 .note{margin-top:30px;font-size:.74rem;color:var(--ink-soft);line-height:1.9;text-align:center}
 .row{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap;justify-content:center}
 .link{color:var(--gold);font-size:.88rem;background:none;border:1px solid var(--line);border-radius:999px;padding:8px 18px;font-family:var(--serif);cursor:pointer;text-decoration:none}
@@ -111,8 +114,13 @@ h1{margin:6px 0 0;font-weight:600;font-size:clamp(1.6rem,7vw,2.1rem);letter-spac
         <p>ここまでは、あなたの心の話。<br>でも恋は、あの人とのあいだで起きるもの。</p>
         <strong>あの人とのあいだに、<br>今なにが映っているのか。<br>それは、LINEで。</strong>
       </div>
-      <a class="btn" href="https://lin.ee/yVsBDxN" target="_blank" rel="noopener">LINEで、ふたりのことを映してもらう</a>
-      <p class="small">ニックネームのままで受け取れます。<br>新月と満月の夜にひらく無料鑑定「鏡の間」のお知らせも、LINEで先にお届けしています。</p>
+      <div class="key">
+        <p>LINEで、この言葉を送ってください。<br>あなたのタイプの「ふたり編」が届きます。</p>
+        <p class="kw" id="kw"></p>
+        <button class="link" id="copy" type="button">言葉をコピーする</button>
+      </div>
+      <a class="btn" href="https://lin.ee/yVsBDxN" target="_blank" rel="noopener">LINEを開いて、ふたり編を受け取る</a>
+      <p class="small">ニックネームのままで受け取れます。<br>あの人の気持ちそのものは、新月と満月の夜にひらく無料鑑定「鏡の間」で、手で引いたカードから言葉にします。</p>
 
       <div class="row">
         <a class="link" id="share" href="#" target="_blank" rel="noopener">結果をThreadsでシェア</a>
@@ -200,6 +208,11 @@ function result(){
   $("rwho").textContent=r.who;$("rhabit").textContent=r.habit;$("rwant").textContent=r.want;$("ramulet").textContent="「"+r.amulet+"」";
   const txt=`わたしの恋のトリセツは「${r.name}」でした🌙\n${r.copy}\n\n#鏡子の恋のトリセツ`;
   $("share").href="https://www.threads.net/intent/post?text="+encodeURIComponent(txt);
+  $("kw").textContent=key;
+  $("copy").textContent="言葉をコピーする";
+  $("copy").onclick=()=>{const done=()=>{$("copy").textContent="コピーしました";};
+    try{navigator.clipboard.writeText(key).then(done).catch(()=>sel());}catch(e){sel();}
+    function sel(){const r=document.createRange();r.selectNodeContents($("kw"));const g=getSelection();g.removeAllRanges();g.addRange(r);$("copy").textContent="長押しでコピーしてください";}};
   show("s-r");
 }
 $("start").onclick=()=>{cur=0;ans=[];renderQ();show("s-q")};
